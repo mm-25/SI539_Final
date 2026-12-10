@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plot Twist: Guess the Anime</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="shows.js"></script>
+  <script defer src="quiz.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#game">Skip to the quiz</a>
+  <header>
+    <h1 class="container">Plot Twist: Guess the Anime</h1>
+  </header>
+  <main class="container" id="game">
+    <section id="loading">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="ninja-still.png">
+        <img src="naruto-running.gif" width="76" height="48" alt="">
+      </picture>
+      <label for="intro-progress">Quiz intro</label>
+      <progress id="intro-progress" max="100" value="0"></progress>
+      <span id="intro-percent" aria-hidden="true">0%</span>
+    </section>
+    <p class="intro" id="quiz-heading" hidden>Fifteen shows, each explained badly. Can you name them?</p>
+    <section id="round" hidden>
+      <div class="round-heading">
+        <h2 id="round-number" tabindex="-1"></h2>
+        <button id="open-sheet" class="sheet-button" type="button">Cheat sheet <span aria-hidden="true">↗</span></button>
+      </div>
+      <p id="scoreboard">Correct answers <strong id="correct-count">0</strong> · Wrong guesses <strong id="wrong-count">0</strong></p>
+      <div class="clue-card">
+        <div class="art" aria-hidden="true">
+          <div class="tv"><i class="antenna"></i><i class="screen">?</i><i class="dials"></i></div>
+        </div>
+        <div class="clue-text">
+          <span class="clue-label">The bad plot summary</span>
+          <p id="clue"></p>
+        </div>
+      </div>
+      <div class="answer-area">
+        <form id="guess-form">
+          <label for="guess">Your guess</label>
+          <div class="answer-row">
+            <input id="guess" type="text" required autocomplete="off" placeholder="Enter an anime title">
+            <button class="primary" type="submit">Check guess</button>
+          </div>
+        </form>
+        <p id="feedback" role="status"></p>
+        <div class="actions">
+          <button id="profile-button" type="button" class="primary" hidden>About this anime</button>
+          <button id="advance" type="button" class="link-button">Skip this clue</button>
+        </div>
+      </div>
+    </section>
+    <section id="finish" class="ending" hidden>
+      <h2 tabindex="-1" id="finish-title">That’s a wrap!</h2>
+      <p id="result"></p>
+      <button id="restart" class="primary" type="button">Play again</button>
+    </section>
+  </main>
+  <footer class="container">SI 539 Final Project <span aria-hidden="true">/</span> Mufaddal Miyajiwala</footer>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <form method="dialog"><button class="link-button">Close cheat sheet</button></form>
+    <h2 id="sheet-title">Cheat sheet</h2>
+    <p>Match a detail in the clue to one of these shows, then return to your guess.</p>
+    <dl id="titles"></dl>
+  </dialog>
+  <dialog id="profile" aria-labelledby="profile-title">
+    <form method="dialog"><button class="link-button">Back to the quiz</button></form>
+    <h2 id="profile-title"></h2>
+    <h3>The real premise</h3><p id="premise"></p>
+    <h3>What to expect</h3><p id="expect"></p>
+    <h3>Meet the characters</h3><ul id="characters"></ul>
+    <a id="source" target="_blank" rel="noopener">Series reference at VIZ Media (opens in a new tab)</a>
+  </dialog>
+  <div id="confetti" aria-hidden="true"></div>
+</body>
+</html>
